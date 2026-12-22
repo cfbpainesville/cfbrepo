@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { submitContactForm } from "@/app/actions/contact";
+import FacebookLink from "@/app/components/FacebookLink";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -107,6 +108,9 @@ export default function Contact() {
                 727 Mentor Avenue
                 <br />
                 Painesville, OH 44077
+              </p>
+              <p className="mt-3">
+                <FacebookLink className="text-[#006CD7] hover:text-[#3D94E8] font-semibold" />
               </p>
               <p className="text-gray-600 text-sm mt-4">
                 Sundays at 11:00 AM
