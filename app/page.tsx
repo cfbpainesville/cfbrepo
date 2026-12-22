@@ -108,6 +108,22 @@ export default async function Home() {
       {/* Hero Section */}
       <section className="hero-gradient text-gray-900 py-12 px-4">
         <div className="max-w-7xl mx-auto">
+          {/* Christmas Eve candlelight service */}
+          <figure className="max-w-3xl mx-auto mb-10 text-center">
+            <Image
+              src="/images/seasonal/christmas-eve-wreath.webp"
+              alt="Lit candles set in a Christmas wreath"
+              width={1600}
+              height={840}
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="w-full h-auto rounded-lg shadow-lg"
+              priority
+            />
+            <figcaption className="mt-4 text-xl md:text-2xl font-semibold text-gray-900">
+              Join us on Christmas Eve at 6pm for our candlelight service (see Events below for details)
+            </figcaption>
+          </figure>
+
           <div className="text-center mb-8">
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Welcome to Calvary Fellowship
