@@ -5,6 +5,7 @@ import Image from "next/image";
 import EventsGallery from "@/app/components/EventsGallery";
 import PhotoGallery from "@/app/components/PhotoGallery";
 import LocationLink from "@/app/components/LocationLink";
+import FacebookLink from "@/app/components/FacebookLink";
 import ChurchImageTransition from "@/app/components/ChurchImageTransition";
 import { getScheduledRecords, TABLES } from "@/lib/airtable";
 
@@ -101,7 +102,12 @@ export default async function Home() {
       <section className="py-12 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
           <ChurchImageTransition />
-          <LocationLink />
+          <div className="flex flex-wrap items-center justify-center gap-x-8">
+            <div>
+              <LocationLink />
+            </div>
+            <FacebookLink className="mt-4 py-4 text-xl font-medium text-[var(--color-structure)] hover:text-[var(--color-primary-dark)] transition-colors" />
+          </div>
         </div>
       </section>
 
