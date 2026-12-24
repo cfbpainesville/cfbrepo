@@ -1,14 +1,14 @@
 // Airtable refresh schedule
 //
-// Pages that read from Airtable re-check it three times a week:
-//   Monday, Wednesday and Friday at 1:00 AM Eastern Time.
+// Pages that read from Airtable re-check it twice a week:
+//   Monday at 1:00 AM Eastern Time and Friday at 1:00 AM Eastern Time.
 // (The site also reads fresh data every time it is published.)
 //
 // Daylight saving time is handled automatically because the schedule is
 // defined in the America/New_York time zone, not in UTC.
 
 const TIME_ZONE = "America/New_York";
-const REFRESH_WEEKDAYS = [1, 3, 5]; // 0 = Sunday ... 1 = Monday, 3 = Wednesday, 5 = Friday
+const REFRESH_WEEKDAYS = [1, 5]; // 0 = Sunday ... 1 = Monday, 5 = Friday
 const REFRESH_HOUR = 1; // 1:00 AM
 const REFRESH_MINUTE = 0;
 
@@ -83,7 +83,7 @@ export function nextRefreshDate(now: Date = new Date()): Date {
     });
     if (candidate.getTime() > now.getTime()) return candidate;
   }
-  // Unreachable: there is always a Monday, Wednesday or Friday within the next 7 days.
+  // Unreachable: there is always a Monday or Friday within the next 7 days.
   return new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
 }
 
@@ -106,7 +106,7 @@ export function previousRefreshDate(now: Date = new Date()): Date {
     });
     if (candidate.getTime() <= now.getTime()) return candidate;
   }
-  // Unreachable: there is always a Monday, Wednesday or Friday within the past 7 days.
+  // Unreachable: there is always a Monday or Friday within the past 7 days.
   return new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000);
 }
 
