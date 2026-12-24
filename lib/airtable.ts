@@ -1,7 +1,7 @@
 import Airtable from "airtable";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { secondsUntilNextRefresh } from "./refreshSchedule";
+import { previousRefreshDate, secondsUntilNextRefresh } from "./refreshSchedule";
 
 // Lazy initialization of Airtable to support both Next.js and scripts
 let airtableInstance: Airtable | null = null;
@@ -181,9 +181,18 @@ export const getAllRecords = cache(getAllRecordsInternal);
 // re-render on the same schedule.
 export const getScheduledRecords = cache(
   async (baseId: string, tableName: string): Promise<any[]> => {
+    // The stored copy is labelled with the scheduled refresh it belongs to
+    // and with the published version of the site. Once the next scheduled
+    // refresh time passes, or the site is published again, the label changes
+    // and the data is read from Airtable again instead of reusing the old copy.
+    const refreshSlot = previousRefreshDate().toISOString();
+    const publishedVersion =
+      process.env.VERCEL_DEPLOYMENT_ID ||
+      process.env.VERCEL_GIT_COMMIT_SHA ||
+      "local";
     const fetchCached = unstable_cache(
       () => getAllRecordsInternal(baseId, tableName),
-      ["airtable-records", tableName],
+      ["airtable-records", tableName, refreshSlot, publishedVersion],
       {
         revalidate: secondsUntilNextRefresh(),
         tags: [`airtable-${tableName}`],

@@ -87,6 +87,29 @@ export function nextRefreshDate(now: Date = new Date()): Date {
   return new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
 }
 
+// The most recent scheduled refresh moment at or before `now`.
+// Data read from Airtable before this moment is considered out of date.
+export function previousRefreshDate(now: Date = new Date()): Date {
+  const today = toWallClock(now);
+  for (let dayOffset = 0; dayOffset <= 7; dayOffset++) {
+    const candidateDay = new Date(
+      Date.UTC(today.year, today.month - 1, today.day - dayOffset)
+    );
+    if (!REFRESH_WEEKDAYS.includes(candidateDay.getUTCDay())) continue;
+
+    const candidate = wallClockToDate({
+      year: candidateDay.getUTCFullYear(),
+      month: candidateDay.getUTCMonth() + 1,
+      day: candidateDay.getUTCDate(),
+      hour: REFRESH_HOUR,
+      minute: REFRESH_MINUTE,
+    });
+    if (candidate.getTime() <= now.getTime()) return candidate;
+  }
+  // Unreachable: there is always a Monday or Friday within the past 7 days.
+  return new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000);
+}
+
 // Seconds from `now` until the next scheduled refresh.
 export function secondsUntilNextRefresh(now: Date = new Date()): number {
   const seconds = Math.ceil((nextRefreshDate(now).getTime() - now.getTime()) / 1000);
